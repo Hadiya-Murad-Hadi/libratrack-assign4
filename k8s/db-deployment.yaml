@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: libratrack-db
+  labels:
+    app: libratrack-db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: libratrack-db
+  template:
+    metadata:
+      labels:
+        app: libratrack-db
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: master
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          args:
+            - --skip-name-resolve
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: libratrack-secret
+                  key: db-password
+            - name: MYSQL_DATABASE
+              value: libratrack
+          ports:
+            - containerPort: 3306
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+          readinessProbe:
+            tcpSocket:
+              port: 3306
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          volumeMounts:
+            - name: db-data
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: db-data
+          persistentVolumeClaim:
+            claimName: libratrack-db-pvc

@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.zip
+.git/
+.m2/
+selenium-tests/
