@@ -13,8 +13,9 @@ route:
   group_interval: 1m
   repeat_interval: 3h
 
+# The pipeline replaces the address below with the email of whoever pushed
 receivers:
   - name: email
     email_configs:
-      - to: hadiyamurad04@gmail.com
+      - to: qasimalik@gmail.com
         send_resolved: true

@@ -51,6 +51,13 @@ pipeline {
             }
         }
 
+        stage('Set alert receiver') {
+            steps {
+                // Alerts about this version go to the author of the commit
+                sh 'bash monitoring/set-alert-receiver.sh "$(git log -1 --pretty=format:%ae)"'
+            }
+        }
+
         stage('Roll out on K3s') {
             steps {
                 sh '''
